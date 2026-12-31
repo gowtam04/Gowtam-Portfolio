@@ -100,7 +100,7 @@ function sectionPageJsonLd(spot: RoutedSpotId) {
         "@type": "ListItem",
         position: index + 1,
         name: project.title,
-        url: `${SITE_URL}/case-studies/${project.slug}`,
+        url: project.externalLink?.url ?? `${SITE_URL}/case-studies/${project.slug}`,
       })),
     };
   }

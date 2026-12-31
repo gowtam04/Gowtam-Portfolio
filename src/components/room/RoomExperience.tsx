@@ -4,11 +4,12 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import type { PanelSpotId } from "@/lib/room-content";
 import type { RoomPhotos } from "@/lib/room-photos";
-import type { RoomProject } from "@/lib/room-projects";
+import { getHeroProject, type RoomProject } from "@/lib/room-projects";
 import { RoomProvider, useRoom } from "./store";
 import { RoomUiProvider } from "./ui/context";
 import { CornerCard } from "./ui/CornerCard";
 import { CanvasBoundary, Fallback, useRoomBoot, useWebGLSupport } from "./ui/Fallback";
+import { FeaturedWork } from "./ui/FeaturedWork";
 import { LiveRegion } from "./ui/LiveRegion";
 import { Panel } from "./ui/Panel";
 import { RoomLoader } from "./ui/RoomLoader";
@@ -66,6 +67,7 @@ function RoomLayout({ projects }: { projects: RoomProject[] }) {
       <TimeControl />
       <Fallback />
       <SpotNav />
+      <FeaturedWork project={getHeroProject(projects)} />
       <Panel projects={projects} />
       <LiveRegion />
     </main>

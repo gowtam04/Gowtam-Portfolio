@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { RoomBlock } from "@/lib/room-content";
 import { LONGER_CONTENT, proseToRich } from "@/lib/room-content";
@@ -27,12 +28,63 @@ function ProjectTag({ type }: { type: RoomProject["projectType"] }) {
   );
 }
 
+function HeroCard({ project }: { project: RoomProject }) {
+  return (
+    <li>
+      <article className="room-hero">
+        {project.image ? (
+          <a className="room-hero-art" href={`/case-studies/${project.slug}`}>
+            <Image src={project.image} alt="" width={1200} height={630} />
+          </a>
+        ) : null}
+        <div className="room-hero-body">
+          <p className="room-hero-kicker">Featured</p>
+          <span className="room-card-top">
+            <Link className="room-card-name" href={`/case-studies/${project.slug}`}>
+              {project.title}
+              <Arrow />
+            </Link>
+            <ProjectTag type={project.projectType} />
+          </span>
+          <p className="room-card-desc">{project.description}</p>
+          <span className="room-card-cat">{project.category}</span>
+          <span className="room-hero-actions">
+            {project.externalLink ? (
+              <a
+                className="room-btn room-btn-primary room-btn-sm"
+                href={project.externalLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {project.externalLink.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : null}
+            <Link className="room-text-link" href={`/case-studies/${project.slug}`}>
+              Read the case study
+              <Arrow />
+            </Link>
+          </span>
+        </div>
+      </article>
+    </li>
+  );
+}
+
 function ProjectsBlock({ block, projects }: { block: Block<"projects">; projects: RoomProject[] }) {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
+  const hero = projects.filter((p) => p.hero);
+  const featured = projects.filter((p) => p.featured && !p.hero);
+  const rest = projects.filter((p) => !p.featured && !p.hero);
   return (
     <section className="room-block">
       <h2 className="room-h">{block.heading}</h2>
+      {hero.length > 0 ? (
+        <ul className="room-cards room-cards-hero">
+          {hero.map((p) => (
+            <HeroCard key={p.slug} project={p} />
+          ))}
+        </ul>
+      ) : null}
       {featured.length > 0 ? (
         <ul className="room-cards">
           {featured.map((p) => (

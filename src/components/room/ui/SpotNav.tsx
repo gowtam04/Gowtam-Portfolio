@@ -37,6 +37,7 @@ export function SpotNav() {
             <a
               href={ROOM_SECTIONS[id].route}
               data-room-nav={id}
+              className={id === "work" ? "room-nav-work" : undefined}
               aria-current={openSpot === id ? "true" : undefined}
               onClick={(e) => {
                 if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {

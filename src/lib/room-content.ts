@@ -175,12 +175,12 @@ export const ROOM_SECTIONS: Record<PanelSpotId, RoomSection> = {
     kicker: SITE_FOCUS,
     title: "Work",
     lead: [
-      "By day (and plenty of nights) I architect multi-agent and enterprise AI systems, from orchestration and governance to integration and deployment. They run in production for the State of California, a multinational corporation in Dubai, and small businesses on Insight 360.",
+      "Pagemate is an AI chat assistant for your website that I built solo, with selected enterprise and independent work below.",
     ],
     blocks: [
       {
         type: "projects",
-        heading: "Selected projects",
+        heading: "My work",
         allHref: "/case-studies",
         allLabel: "All projects",
       },
@@ -188,7 +188,7 @@ export const ROOM_SECTIONS: Record<PanelSpotId, RoomSection> = {
     meta: {
       title: `Work | ${SITE_NAME}, ${SITE_ROLE}`,
       description:
-        "The desk in Gowtam's room: multi-agent and enterprise AI systems in production. Case studies include the Legacy Modernization Assistant, Insight 360, and AI utilities for Oracle Fusion.",
+        "The desk in Gowtam's room: Pagemate, an AI chat assistant for your website, plus multi-agent and enterprise AI systems in production.",
     },
   },
   games: {
@@ -511,7 +511,7 @@ export const ROOM_INTRO = {
   cornerRole: SITE_ROLE,
   plainHref: "/plain",
   summary:
-    "An interactive 3D room that maps what Gowtam Ramanujam cares about: a desk for his AI architecture work, a console for games, a window onto a street with his Storm Bay BMW M235i, a wall of photos, two framed homes (India and the United States), a phone for saying hi, and Teeko, a black chihuahua.",
+    "An interactive 3D room that maps what Gowtam Ramanujam cares about: a desk for his work (Pagemate first, then the rest of the case studies), a console for games, a window onto a street with his Storm Bay BMW M235i, a wall of photos, two framed homes (India and the United States), a phone for saying hi, and Teeko, a black chihuahua.",
   meta: {
     title: `${SITE_NAME} | ${SITE_ROLE}`,
     description:

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import {
@@ -204,6 +205,32 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 </a>
               )}
 
+              {caseStudy.image && (
+                <figure className="mt-10 overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-1)] shadow-[var(--shadow-raised)]">
+                  {externalCta ? (
+                    <a href={externalCta.url} target="_blank" rel="noopener noreferrer">
+                      <Image
+                        src={caseStudy.image}
+                        alt={`${caseStudy.title} preview`}
+                        width={1200}
+                        height={630}
+                        className="h-auto w-full"
+                        priority
+                      />
+                    </a>
+                  ) : (
+                    <Image
+                      src={caseStudy.image}
+                      alt={`${caseStudy.title} preview`}
+                      width={1200}
+                      height={630}
+                      className="h-auto w-full"
+                      priority
+                    />
+                  )}
+                </figure>
+              )}
+
               {/* Metadata band */}
               <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-1)] px-5 py-5 shadow-[var(--shadow-raised)] lg:grid-cols-3">
                 <div>
@@ -300,7 +327,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     <figcaption className="mt-5 text-center text-[0.78rem] font-medium text-[var(--faint)]">
                       {slug === "oak"
                         ? "Oak: reasoning tool loop (live tools, cited answer)"
-                        : `${caseStudy.title}: system architecture`}
+                        : slug === "pagemate"
+                          ? "Pagemate: site and files in, answers, leads, and live chat out"
+                          : `${caseStudy.title}: system architecture`}
                     </figcaption>
                   </figure>
                 )}

@@ -318,7 +318,35 @@ export function OracleFusionDiagram() {
   );
 }
 
+export function PagemateDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 220"
+      role="img"
+      aria-label="Pagemate: the assistant reads a website up to 200 pages plus uploaded files, answers visitors only from that content, captures leads, and lets you jump into live chat. Also on WordPress and iPhone."
+      className="h-auto w-full"
+    >
+      <Box x={16} y={28} w={168} h={56} label="YOUR SITE" sub="UP TO 200 PAGES" />
+      <Box x={16} y={108} w={168} h={56} label="UPLOADED FILES" />
+      <Wire d={`M184 56 H214 ${right(214, 56)}`} />
+      <Wire d={`M184 136 H214 V56`} />
+
+      <Box x={216} y={64} w={188} h={64} label="PAGEMATE" sub="AI CHAT ASSISTANT" accent />
+
+      <Wire d={`M404 96 H430 ${right(430, 96)}`} accent />
+      <Box x={432} y={16} w={192} h={48} label="ANSWERS" sub="FROM YOUR CONTENT" accent />
+      <Box x={432} y={80} w={192} h={48} label="LEADS" />
+      <Box x={432} y={144} w={192} h={48} label="LIVE CHAT" sub="JUMP IN ANYTIME" />
+      <Wire d={`M430 96 V104`} />
+      <Wire d={`M430 96 V168 H432`} />
+
+      <Caption x={320} y={210}>WORDPRESS PLUGIN · IPHONE APP · BUILT SOLO</Caption>
+    </svg>
+  );
+}
+
 const DIAGRAMS: Record<string, ReactNode> = {
+  pagemate: <PagemateDiagram />,
   "legacy-modernization-assistant": <LmaDiagram />,
   "insight-360": <Insight360Diagram />,
   "oracle-fusion-ai-utilities": <OracleFusionDiagram />,
