@@ -216,8 +216,12 @@ function blockToMarkdown(block: RoomBlock, level: number, opts: RenderOptions): 
       lines.push(`${hashes(level)} ${block.heading}`, "");
       for (const project of getRoomProjects()) {
         const tag = project.projectType === "professional" ? "Professional" : "Independent";
+        const hero = project.hero ? "Featured. " : "";
+        const live = project.externalLink
+          ? ` Live: [${project.externalLink.label}](${project.externalLink.url}).`
+          : "";
         lines.push(
-          `- [${project.title}](${SITE_URL}/case-studies/${project.slug}) (${project.category}, ${tag}): ${project.description}`,
+          `- ${hero}[${project.title}](${SITE_URL}/case-studies/${project.slug}) (${project.category}, ${tag}): ${project.description}${live}`,
         );
       }
       lines.push("", `[${block.allLabel}](${absoluteUrl(block.allHref)})`, "");
@@ -382,7 +386,7 @@ function caseStudyIndexToMarkdown(): string {
   const lines: string[] = [
     "# Case studies",
     "",
-    "Selected projects showing how I architect AI systems and agents, from requirements through production deployment.",
+    "Selected projects showing how I architect AI systems and agents, from requirements through production deployment. Pagemate is the featured product.",
     "",
   ];
   for (const cs of caseStudies) {

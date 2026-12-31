@@ -7,7 +7,7 @@ import { ROOM_SECTIONS, ROUTED_SPOTS } from "@/lib/room-content";
 const ROOM_UPDATED = "2026-10-18";
 
 /** Last content pass over the case studies (they carry no dates of their own). */
-const CASE_STUDIES_UPDATED = "2026-10-18";
+const CASE_STUDIES_UPDATED = "2026-12-31";
 
 const ROOM_PRIORITY: Record<RoutedSpotId, number> = {
   work: 0.9,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { caseStudies, type CaseStudy, type ProjectType } from "@/lib/case-studies";
@@ -27,8 +28,99 @@ function TypeDot({ projectType }: { projectType: ProjectType }) {
   );
 }
 
+function HeroPanel({ caseStudy }: { caseStudy: CaseStudy }) {
+  return (
+    <article className="overflow-hidden rounded-[calc(var(--radius)+4px)] border border-[var(--accent)] bg-[var(--surface-1)] shadow-[var(--shadow-overlay)]">
+      <div className="grid gap-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-stretch">
+      <div className="flex flex-col justify-center p-8 md:p-10">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[var(--accent)]">
+              Featured
+            </span>
+            <span className="inline-flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.04em] text-[var(--faint)]">
+              <TypeDot projectType={caseStudy.projectType} />
+              {caseStudy.projectType === "independent" ? "Independent" : "Professional"}
+            </span>
+            <span className="text-[0.72rem] font-bold uppercase tracking-[0.04em] text-[var(--faint)]">
+              {caseStudy.category}
+            </span>
+          </div>
+
+          <h3 className="font-display mt-4 text-[clamp(2rem,4vw,2.75rem)] font-medium tracking-[-0.03em] text-[var(--foreground)]">
+            {caseStudy.title}
+          </h3>
+
+          <p className="mt-4 max-w-[46ch] text-[1.05rem] leading-[1.65] text-[var(--muted)]">
+            {caseStudy.description}
+          </p>
+
+          {caseStudy.stats && caseStudy.stats.length > 0 && (
+            <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
+              {caseStudy.stats.slice(0, 2).map((stat) => (
+                <div key={stat.label}>
+                  <p className="mono-stat text-[1.5rem]">{stat.value}</p>
+                  <p className="mt-0.5 text-[0.75rem] font-medium text-[var(--faint)]">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <p className="mt-8 flex flex-wrap items-center gap-3">
+            {caseStudy.externalLink ? (
+              <a
+                href={caseStudy.externalLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-foreground)] shadow-[0_8px_24px_var(--accent-glow)] transition-colors duration-150 hover:bg-[var(--accent-hover)]"
+              >
+                {caseStudy.externalLink.label}
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            ) : null}
+            <Link
+              href={`/case-studies/${caseStudy.slug}`}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--foreground)] transition-colors duration-150 hover:text-[var(--accent)]"
+            >
+              Read case study
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </p>
+      </div>
+        {caseStudy.image ? (
+          <a
+            href={caseStudy.externalLink?.url ?? `/case-studies/${caseStudy.slug}`}
+            target={caseStudy.externalLink ? "_blank" : undefined}
+            rel={caseStudy.externalLink ? "noopener noreferrer" : undefined}
+            className="relative flex min-h-[200px] items-center justify-center border-t border-[var(--border)] bg-white p-4 md:border-l md:border-t-0 md:p-6"
+          >
+            <Image
+              src={caseStudy.image}
+              alt={`${caseStudy.title} preview`}
+              width={1200}
+              height={630}
+              className="h-auto w-full"
+              priority
+            />
+          </a>
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
 function FeaturedPanel({ caseStudy }: { caseStudy: CaseStudy }) {
   const diagram = getDiagram(caseStudy.slug, { compact: true });
+  const visual = caseStudy.image ? (
+    <Image
+      src={caseStudy.image}
+      alt=""
+      width={1200}
+      height={630}
+      className="h-full w-full object-cover"
+    />
+  ) : diagram;
 
   return (
     <Link
@@ -81,11 +173,13 @@ function FeaturedPanel({ caseStudy }: { caseStudy: CaseStudy }) {
         </p>
       </div>
 
-      {diagram && (
-        <div className="relative hidden min-h-[280px] items-center justify-center border-l border-[var(--border)] bg-[radial-gradient(circle_at_30%_30%,var(--accent-subtle),transparent_50%),linear-gradient(145deg,var(--surface-2),var(--surface-1))] p-5 md:flex">
-          <div className="flex w-full max-w-[320px] items-center justify-center">
-            {diagram}
-          </div>
+      {visual && (
+        <div className="relative hidden min-h-[280px] items-center justify-center overflow-hidden border-l border-[var(--border)] bg-[radial-gradient(circle_at_30%_30%,var(--accent-subtle),transparent_50%),linear-gradient(145deg,var(--surface-2),var(--surface-1))] md:flex">
+          {caseStudy.image ? (
+            visual
+          ) : (
+            <div className="flex w-full max-w-[320px] items-center justify-center p-5">{visual}</div>
+          )}
         </div>
       )}
     </Link>
@@ -121,9 +215,10 @@ export function CaseStudiesGrid() {
     return caseStudies.filter((cs) => cs.projectType === activeFilter);
   }, [activeFilter]);
 
-  const featured = filtered.filter((cs) => cs.featured);
-  const rest = filtered.filter((cs) => !cs.featured && !cs.earlier);
-  const earlier = filtered.filter((cs) => !cs.featured && cs.earlier);
+  const hero = filtered.filter((cs) => cs.hero);
+  const featured = filtered.filter((cs) => cs.featured && !cs.hero);
+  const rest = filtered.filter((cs) => !cs.featured && !cs.hero && !cs.earlier);
+  const earlier = filtered.filter((cs) => !cs.featured && !cs.hero && cs.earlier);
 
   return (
     <div>
@@ -163,8 +258,11 @@ export function CaseStudiesGrid() {
 
       {filtered.length > 0 ? (
         <>
-          {featured.length > 0 && (
+          {(hero.length > 0 || featured.length > 0) && (
             <div className="space-y-5">
+              {hero.map((cs) => (
+                <HeroPanel key={cs.slug} caseStudy={cs} />
+              ))}
               {featured.map((cs) => (
                 <FeaturedPanel key={cs.slug} caseStudy={cs} />
               ))}

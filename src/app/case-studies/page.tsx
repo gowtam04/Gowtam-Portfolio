@@ -36,9 +36,9 @@ export default function CaseStudiesPage() {
         <div className="mx-auto max-w-5xl">
           <SectionHeading
             as="h1"
-            label="Selected work"
+            label="My work"
             title="Case studies with the architecture left in."
-            lede="Selected projects showing how I architect AI systems and agents, from requirements through production deployment, each with a full case study."
+            lede="Pagemate, the AI chat assistant I built solo for websites, then the rest of the systems: multi-agent platforms, production LLM tools, and earlier product work."
           />
           <CaseStudiesGrid />
         </div>

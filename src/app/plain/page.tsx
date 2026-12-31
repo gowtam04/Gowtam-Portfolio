@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -13,8 +14,7 @@ import {
   ROOM_PLACEHOLDERS,
   ROOM_SECTIONS,
 } from "@/lib/room-content";
-import type { RoomProject } from "@/lib/room-projects";
-import { getRoomProjects } from "@/lib/room-projects";
+import { getRoomProjects, type RoomProject } from "@/lib/room-projects";
 import { SITE_NAME } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -46,11 +46,46 @@ function Tag({ type }: { type: RoomProject["projectType"] }) {
 }
 
 function Projects({ block, projects }: { block: Extract<RoomBlock, { type: "projects" }>; projects: RoomProject[] }) {
+  const hero = projects.filter((p) => p.hero);
+  const rest = projects.filter((p) => !p.hero);
   return (
     <div>
       <h3 className={LABEL}>{block.heading}</h3>
+      {hero.map((p) => (
+        <article
+          key={p.slug}
+          className="mt-4 overflow-hidden rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface-1)] shadow-[var(--shadow-raised)]"
+        >
+          {p.image ? (
+            <a href={p.externalLink?.url ?? `/case-studies/${p.slug}`} {...(p.externalLink ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              <Image src={p.image} alt={`${p.title} preview`} width={1200} height={630} className="h-auto w-full" />
+            </a>
+          ) : null}
+          <div className="p-5 sm:p-6">
+            <p className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[var(--accent)]">Featured</p>
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <Link
+                href={`/case-studies/${p.slug}`}
+                className="font-display text-2xl tracking-[-0.01em] text-[var(--foreground)] hover:text-[var(--accent)]"
+              >
+                {p.title}
+              </Link>
+              <Tag type={p.projectType} />
+              <span className="text-[0.8rem] text-[var(--faint)]">{p.category}</span>
+            </div>
+            <p className="mt-2 text-[0.95rem] leading-[1.6] text-[var(--muted)]">{p.description}</p>
+            {p.externalLink ? (
+              <p className="mt-4">
+                <a href={p.externalLink.url} target="_blank" rel="noopener noreferrer" className={LINK}>
+                  {p.externalLink.label} <span aria-hidden="true">&rarr;</span>
+                </a>
+              </p>
+            ) : null}
+          </div>
+        </article>
+      ))}
       <ul className="mt-4 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-        {projects.map((p) => (
+        {rest.map((p) => (
           <li key={p.slug} className="py-4">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <Link

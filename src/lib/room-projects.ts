@@ -9,9 +9,22 @@ export interface RoomProject {
   category: string;
   projectType: ProjectType;
   featured: boolean;
+  hero: boolean;
+  image?: string;
+  logo?: string;
+  externalLink?: {
+    url: string;
+    label: string;
+  };
 }
 
-/** Featured studies first (LMA, Insight 360, Oracle Fusion utilities), then the rest in array order. */
+function rank(p: RoomProject): number {
+  if (p.hero) return 0;
+  if (p.featured) return 1;
+  return 2;
+}
+
+/** Hero first, then other featured studies, then the rest in array order. */
 export function getRoomProjects(): RoomProject[] {
   const slim = caseStudies.map((cs) => ({
     slug: cs.slug,
@@ -20,6 +33,14 @@ export function getRoomProjects(): RoomProject[] {
     category: cs.category,
     projectType: cs.projectType,
     featured: Boolean(cs.featured),
+    hero: Boolean(cs.hero),
+    ...(cs.image ? { image: cs.image } : {}),
+    ...(cs.logo ? { logo: cs.logo } : {}),
+    ...(cs.externalLink ? { externalLink: cs.externalLink } : {}),
   }));
-  return [...slim.filter((p) => p.featured), ...slim.filter((p) => !p.featured)];
+  return [...slim].sort((a, b) => rank(a) - rank(b));
+}
+
+export function getHeroProject(projects: RoomProject[] = getRoomProjects()): RoomProject | undefined {
+  return projects.find((p) => p.hero) ?? projects.find((p) => p.featured);
 }

@@ -46,6 +46,7 @@ This site is not a SaaS API, not a documentation product, and not a chatbot endp
 
 ## Featured case studies
 
+- [Pagemate](https://gowtam.ai/case-studies/pagemate): AI chat assistant for your website (https://pagemate.app). Reads your site (up to 200 pages) and uploaded files, answers visitors only from that content, captures leads, and lets you jump into live chat anytime. WordPress plugin and iPhone app. Built solo.
 - [Legacy Modernization Assistant](https://gowtam.ai/case-studies/legacy-modernization-assistant): Multi-agent system on Claude that modernizes legacy code (COBOL, DYL-280) into any stack; in use by the State of California
 - [Insight 360](https://gowtam.ai/case-studies/insight-360): Agentic AI command center for SMBs where a per-company soul file governs every agent; live with 3 companies
 - [AI Utilities for Oracle Fusion](https://gowtam.ai/case-studies/oracle-fusion-ai-utilities): Resume shortlisting, expense auditing, and contract compliance validation, live with a multinational corporation in Dubai

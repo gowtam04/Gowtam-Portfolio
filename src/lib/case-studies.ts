@@ -37,6 +37,12 @@ export interface CaseStudy {
   projectType: ProjectType;
   /** Featured studies render as large panels at the top of the work grid */
   featured?: boolean;
+  /** Hero studies render as the lead card, ahead of other featured work */
+  hero?: boolean;
+  /** Optional product image (path under /public) for hero and featured cards */
+  image?: string;
+  /** Optional square logo for compact cards */
+  logo?: string;
   /** Pre-AI product work, listed in its own group after the rest */
   earlier?: boolean;
   /** Quantified outcomes shown as a stat band on the detail page */
@@ -52,6 +58,74 @@ export interface CaseStudy {
 }
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "pagemate",
+    title: "Pagemate",
+    description:
+      "An AI chat assistant for your website. It reads your site (up to 200 pages) and uploaded files, answers visitors only from that content, captures leads, and lets you jump into live chat anytime.",
+    category: "Website AI",
+    role: "AI Architect",
+    seoTitle: "Pagemate: AI Chat Assistant for Your Website",
+    metaDescription:
+      "Pagemate is an AI chat assistant for your website. It reads your site (up to 200 pages) and uploaded files, answers visitors only from that content, captures leads, and lets you jump into live chat anytime.",
+    overview: {
+      paragraphs: [
+        "Pagemate is an AI chat assistant for your website. I built it solo.",
+        "It reads your site (up to 200 pages) and uploaded files, then answers visitors only from that content. It captures leads, and you can jump into live chat anytime. There is also a WordPress plugin and an iPhone app.",
+      ],
+    },
+    challenge: {
+      paragraphs: [
+        "The answers visitors need already live on a website's pages and in the files behind it, spread across up to a couple of hundred URLs plus uploads. Someone still has to be there to answer, to catch the people who are ready to talk, and to take over when a conversation should continue with a person.",
+      ],
+    },
+    solution: {
+      paragraphs: [
+        "Pagemate reads the site and the files you upload, then puts a chat assistant on the website that answers only from that content.",
+      ],
+      subsections: [
+        {
+          title: "Answers from your content",
+          paragraphs: [
+            "The assistant reads up to 200 pages of your site plus uploaded files, and answers visitors only from that material.",
+          ],
+        },
+        {
+          title: "Leads and live chat",
+          paragraphs: [
+            "Conversations can capture leads, and you can jump into live chat anytime when a person should take over.",
+          ],
+        },
+        {
+          title: "WordPress and iPhone",
+          paragraphs: [
+            "Pagemate also has a WordPress plugin and an iPhone app, so the assistant can sit on a WordPress site and you can keep up from your phone.",
+          ],
+        },
+      ],
+    },
+    results: [
+      "Live at pagemate.app",
+      "Built solo by Gowtam",
+      "Reads a website (up to 200 pages) and uploaded files",
+      "Answers visitors only from that content",
+      "Captures leads and supports jumping into live chat anytime",
+      "WordPress plugin and iPhone app",
+    ],
+    projectType: "independent",
+    featured: true,
+    hero: true,
+    image: "/images/pagemate-og.png",
+    logo: "/images/pagemate-logo.png",
+    stats: [
+      { value: "200", label: "Pages read per site" },
+      { value: "Solo", label: "Built by Gowtam" },
+    ],
+    externalLink: {
+      url: "https://pagemate.app",
+      label: "Visit pagemate.app",
+    },
+  },
   {
     slug: "legacy-modernization-assistant",
     title: "Legacy Modernization Assistant",
